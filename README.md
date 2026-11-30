@@ -1,8 +1,8 @@
 Physics Formula Finder(N5) is an application designed for the accesability of finding a physics formula (for QS National5 physics) from two used physical quantities.
 
-To use this application, simply add two physical quantities into the searchbars and some available physical quantities will appear below it.
+To use this application, simply add two physical quantities into the searchbars and some available formulas will appear below it, as seen below:
 
-
+![Physics Formula Finder](Application.png)
 
 The complete list of viable physical quantities is:
 - distance
