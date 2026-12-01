@@ -1,8 +1,8 @@
 Physics Formula Finder(N5) is an application designed for the accesability of finding a physics formula (for QS National5 physics) from two used physical quantities.
 
-To use this application, simply add two physical quantities into the searchbars and some available formulas will appear below it, as seen below:
+To use this application, simply add two physical quantities into the searchbars, this can by done by typing them out or refering to the number next to the desired physical quantity in the list on the right, then any available formulas will appear below it, as seen below:
 
-![Physics Formula Finder](Application.png)
+![N5 Formula Finder App](Application.png)
 
 The complete list of viable physical quantities is:
 - distance
@@ -23,7 +23,7 @@ The complete list of viable physical quantities is:
 - kinetic energy
 - charge
 - current
-- voltage / potential difference 
+- voltage
 - resistance
 - power
 - heat energy
@@ -49,3 +49,5 @@ The complete list of viable physical quantities is:
 - equivalent dose
 - radiation weighing factor
 - equivalent dose rate
+
+Note: all formulas are taken from the Qualifications Scotland National 5 2026 Physics relationship sheet.

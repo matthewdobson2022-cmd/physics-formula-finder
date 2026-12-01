@@ -1,5 +1,8 @@
 #include <raylib.h>
+#include <algorithm>
+#include <cctype>
 #include "formulas.h"
+#include "physquants.h"
 using namespace std;
 
 int titlex = 20;
@@ -10,6 +13,7 @@ bool ps2vis = false;
 
 string physquant1 = "";
 string physquant2 = "";
+string textToPrint = "";
 
 int amount = 0;
 int cycle = 0;
@@ -36,20 +40,34 @@ int main() {
 
     int titleFontSize = monitorHeight / 28.8;
     int answerFontSize = monitorHeight / 28.8;
+    int listFontSize = monitorHeight / 100;
 
     while (!WindowShouldClose()) {
         BeginDrawing();
 
         ClearBackground(DARKGRAY);
 
+        int longestWordLength = MeasureText("gravitational potential energy", titleFontSize);
+
+        int listy = 15;                             
+        int listx = titlex + longestWordLength + 25;
+
         DrawText("Physics formula finder", titlex, titley, titleFontSize, WHITE);
         int mainTitleTextWidth = MeasureText("Physics formula finder", titleFontSize);
         DrawLine(titlex, titley + titleFontSize + 2, titlex + mainTitleTextWidth + 2, titley + titleFontSize + 2, WHITE);
 
-        int longestWordLength = MeasureText("gravitational field strength", titleFontSize);
-
         int search1yloc = 15 + titleFontSize + titley;
         int rectsearch1 = search1yloc + titleFontSize + 3;
+
+        for (const auto& item : physquants) {
+            textToPrint = to_string(item.first) + ". " + item.second;
+            if (listy > appHeight) {
+                listx = listx + 75;
+                listy = 15;
+            }
+            DrawText(textToPrint.c_str(), listx, listy, listFontSize, WHITE);
+            listy = listy + listFontSize + 5;
+        }
 
         DrawText("Physical quantity 1", titlex, search1yloc, titleFontSize, WHITE);
         Rectangle searchBar1 = {titlex, rectsearch1, longestWordLength + titlex, titleFontSize + 5};
@@ -125,35 +143,59 @@ int main() {
 
         int answery = rectsearch2 + 70;
 
-        for (auto formula : formulas) {
-            bool found1 = false;
-            bool found2 = false;
+        string realPhysquant1 = physquant1;
+        string realPhysquant2 = physquant2;
 
-            for (auto item: formula.second) {
-                if (physquant1 == item) {
-                    found1 = true;
-                }
-                if (physquant2 == item) {
-                    found2 = true;
-                }
-            }
-            if (found1 == true && found2 == true) {
-                amount = answery;
-                if (physquant1 == "resistance" && physquant2 == "resistance") {
-                    if (cycle != 1) {
-                        answerFontSize = answerFontSize * 4;
-                        answerFontSize = answerFontSize / 7;
-                        cycle = 1;
-                    }
-                    DrawText(formula.first.c_str(), titlex, answery, answerFontSize, WHITE);
-                } else {
-                    cycle = 0;
-                    answerFontSize = titleFontSize;
-                    DrawText(formula.first.c_str(), titlex, answery, answerFontSize, WHITE);
-                }
-                answery = answery + answerFontSize + 10;
+        if (!physquant1.empty() && all_of(physquant1.begin(), physquant1.end(), [](unsigned char c) { return isdigit(c); })) {
+            int phys1num = stoi(physquant1); 
+            if (phys1num >= 1 && phys1num <= 45) {
+                realPhysquant1 = physquants[phys1num];
             }
         }
+        
+        if (!physquant2.empty() && all_of(physquant2.begin(), physquant2.end(), [](unsigned char c) { return isdigit(c); })) {
+            int phys2num = stoi(physquant2);
+            if (phys2num >= 1 && phys2num <= 45) {
+                realPhysquant2 = physquants[phys2num];
+            }
+        }                                             
+
+            for (auto formula : formulas)
+            {
+                bool found1 = false;
+                bool found2 = false;
+
+                for (auto item : formula.second)
+                {
+                    if (realPhysquant1 == item)
+                    {
+                        found1 = true;
+                    }
+                    if (realPhysquant2 == item)
+                    {
+                        found2 = true;
+                    }
+                }
+                if (found1 == true && found2 == true) {
+                    if (realPhysquant1 == "resistance" && realPhysquant2 == "resistance")
+                    {
+                        if (cycle != 1)
+                        {
+                            answerFontSize = answerFontSize * 4;
+                            answerFontSize = answerFontSize / 7;
+                            cycle = 1;
+                        }
+                        DrawText(formula.first.c_str(), titlex, answery, answerFontSize, WHITE);
+                    }
+                    else
+                    {
+                        cycle = 0;
+                        answerFontSize = titleFontSize;
+                        DrawText(formula.first.c_str(), titlex, answery, answerFontSize, WHITE);
+                    }
+                    answery = answery + answerFontSize + 10;
+                }
+            }
         EndDrawing();
     }
     CloseWindow();
