@@ -2,7 +2,7 @@ Physics Formula Finder(N5) is an application designed for the accesability of fi
 
 To use this application, simply add two physical quantities into the searchbars, this can by done by typing them out or refering to the number next to the desired physical quantity in the list on the right, then any available formulas will appear below it, as seen below:
 
-![N5 Formula Finder App](Application.png)
+![N5 Formula Finder App](Application.png?v=2)
 
 The complete list of viable physical quantities is:
 - distance
